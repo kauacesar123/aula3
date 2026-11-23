@@ -5,9 +5,18 @@ class Fila:
     self._elementos = ListaLigada()
 
   def Enfileirar(self, item):
-    self._elementos.inserir_fim(item)
+    self.elementos.adicionar(item)
 
-  def Dequeue(self):
-    return self._elementos.remover_inicio()
+  def desendileirar(self):
+    self._elementos.remover_inicio()
 
-  def 
+  def topo(self)
+    id self.vazia():
+      return None
+    return self._elementos.primeiro.item
+
+  def vazia(self):
+    return self.elementos.vazia()
+
+  def tamanho(self):
+    return self.elementos.tamanho
