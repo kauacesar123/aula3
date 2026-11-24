@@ -1,22 +1,40 @@
-from lista_ligada import ListaLigada
+from no import No
 
 class Fila:
-  def __init__(self):
-    self._elementos = ListaLigada()
 
-  def Enfileirar(self, item):
-    self.elementos.adicionar(item)
+    def __init__(self):
+        self._primeiro: No = None
+        self._ultimo: No = None
+        self._tamanho = 0
 
-  def desendileirar(self):
-    self._elementos.remover_inicio()
+    def enfileirar(self, item):
+        """ Adiciona no fim da fila """
 
-  def topo(self)
-    id self.vazia():
-      return None
-    return self._elementos.primeiro.item
+        novo_no = No(item)
+        if self.vazia():
+            self._primeiro = novo_no
+            self._ultimo = novo_no
+        else:
+            self._ultimo.proximo = novo_no
+            self._ultimo = novo_no
+        self._tamanho += 1
 
-  def vazia(self):
-    return self.elementos.vazia()
+    def desenfileirar(self):
+        """ Remove o primeiro item da fila e o retorna """
 
-  def tamanho(self):
-    return self.elementos.tamanho
+        if self.vazia():
+            return None
+        
+        item_removido = self._primeiro.item
+        self._primeiro = self._primeiro.proximo
+        self._tamanho -= 1
+        if self.vazia():
+            self._ultimo = None
+
+        return item_removido 
+
+    def vazia(self):
+        return self._tamanho == 0
+
+    def tamanho(self):
+        return self._tamanho
